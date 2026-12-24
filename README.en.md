@@ -38,6 +38,32 @@ or API calls.
 | `trava.py` | brake for any agent call: stops at the first limit, has a call budget, and stops after N consecutive failures |
 | `casos/lote-135.md` (in Portuguese) | real INEMA case: 12,619 limit rejections in ~34 h due to a missing brake |
 
+## How much it costs
+
+The guide and the kit are free, and the cost and brake scripts don't use any AI. You only pay for the AI that runs in your agent: it uses up your subscription's limit or, if you use an API key, is billed by usage. Check the price on the official website.
+
+- **🧠 AI:** Your agent does the task and uses up your plan's limit. A swarm uses much more than a single agent, because each one rereads the context every round.
+- **⚙️ Software, no AI:** `conta.py` estimates and compares costs. `trava.py` counts the calls and brakes at the limit. Both run in Python on your computer, without using any AI.
+- **🔌 External service:** The kit doesn't call any API. If your agent uses an API key instead of a subscription, the service bills by usage.
+
+## What’s in the kit
+
+This kit helps you know how much an agent swarm should cost before you run it, compare it with a single agent, and put a brake on spending. Here’s what you get:
+
+**The main pieces**
+
+- **[Cost Sheet (in Portuguese)](FICHA-CONTA.md)**: asks whether the task calls for multiple AIs and leaves room to note the cost, the spending cap, and who checks the work.
+- **[Estimate before you run](conta.py)**: calculates the approximate cost of the swarm and of a single agent, and shows which part of the work the spending concentrates in.
+- **[Comparison after you run](conta.py)**: reads the results you recorded, calculates the cost per approved deliverable, and tells you under what conditions the swarm is worth it.
+- **[Spending brake](trava.py)**: blocks new AI calls that go through it after a rate limit warning, a call cap, or consecutive failures.
+
+**What comes with it**
+
+- **[Sample plan](exemplos/plano-enxame.json)**: includes a fictional 6-agent swarm already filled in, so you can swap in the numbers and prices for your own task.
+- **[Sample results](exemplos/execucoes.json)**: shows how to record the cost, approval, rework, and time of each run, with six illustrative cases.
+- **[Real case](casos/lote-135.md)**: tells how a process with no brake received 12,619 rate limit rejections in about 34 hours, and what it was missing.
+- **[Automated tests](tests/test_kit.py)**: check on your computer whether the calculations and the brake work as expected, without calling any AI.
+
 ## The process, from start to finish
 
 Who does what: 🧠 you (decision) · ⚙️ kit script · 🤖 your agent (`claude -p`, `codex exec`, or another)

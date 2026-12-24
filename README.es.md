@@ -37,6 +37,32 @@ ni a API.
 | `trava.py` | freno para cualquier llamada de agente: se detiene en el 1.er límite, tiene un presupuesto de llamadas y se detiene después de N fallos |
 | `casos/lote-135.md` (en portugués) | caso real de INEMA: 12.619 rechazos por límite en ~34 h por falta de freno |
 
+## Cuánto cuesta
+
+La guía y el kit son gratuitos, y los scripts de cálculo y de freno no gastan IA. Solo pagas la IA que se ejecute en tu agente: consume el límite de tu suscripción o, si usas una clave de API, se cobra por uso. Consulta el precio en el sitio oficial.
+
+- **🧠 IA:** Tu agente hace la tarea y consume el límite de tu plan. Un enjambre gasta mucho más que un solo agente, porque cada uno vuelve a leer el contexto en cada ronda.
+- **⚙️ Programa, sin IA:** `conta.py` estima y compara costos. `trava.py` cuenta las llamadas y frena al llegar al límite. Los dos se ejecutan en Python en tu computadora, sin gastar IA.
+- **🔌 Servicio externo:** El kit no llama a ninguna API. Si tu agente usa una clave de API en lugar de una suscripción, el servicio cobra por uso.
+
+## Qué incluye el kit
+
+Este kit te ayuda a saber cuánto debería costar un enjambre de IA antes de ejecutarlo, compararlo con un solo agente y ponerle un freno al gasto. Para eso, recibes lo siguiente:
+
+**Las piezas principales**
+
+- **[Ficha de la Cuenta (en portugués)](FICHA-CONTA.md)**: pregunta si la tarea requiere varias IA y reserva espacio para anotar el costo, el límite de gasto y quién revisa.
+- **[Estimación antes de ejecutar](conta.py)**: calcula el costo aproximado del enjambre y de un solo agente, y muestra en qué parte del trabajo se concentra el gasto.
+- **[Comparación después de ejecutar](conta.py)**: lee los resultados que anotaste, calcula el costo por entrega aprobada y dice en qué condición conviene el enjambre.
+- **[Freno de gasto](trava.py)**: bloquea las nuevas llamadas a la IA que pasan por él tras un aviso de límite, un tope de llamadas o fallas seguidas.
+
+**Qué más incluye**
+
+- **[Plan de ejemplo](exemplos/plano-enxame.json)**: trae un enjambre ficticio de 6 agentes ya completado, para que lo cambies por los números y precios de tu tarea.
+- **[Resultados de ejemplo](exemplos/execucoes.json)**: muestra cómo anotar el costo, la aprobación, el retrabajo y el tiempo de cada ronda, con seis casos ilustrativos.
+- **[Caso real](casos/lote-135.md)**: cuenta cómo un proceso sin freno recibió 12.619 rechazos por límite en unas 34 horas, y qué le faltaba.
+- **[Pruebas automáticas](tests/test_kit.py)**: verifica en tu computadora si los cálculos y el freno funcionan como se espera, sin llamar a ninguna IA.
+
 ## El proceso, de principio a fin
 
 Quién hace qué: 🧠 tú (decisión) · ⚙️ script de este kit · 🤖 tu agente (`claude -p`, `codex exec` u otro)

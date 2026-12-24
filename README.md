@@ -37,6 +37,32 @@ nem API.
 | `trava.py` | freio para qualquer chamada de agente: para no 1º limite, tem orçamento de chamadas e para depois de N falhas |
 | `casos/lote-135.md` | caso real INEMA: 12.619 recusas por limite em ~34 h por falta de trava |
 
+## Quanto custa
+
+O guia e o kit são gratuitos, e os scripts de conta e de freio não gastam IA. Você só paga a IA que rodar no seu agente: ela gasta o limite da sua assinatura ou, se usar chave de API, é cobrada por uso. Confira o preço no site oficial.
+
+- **🧠 IA:** Seu agente faz a tarefa e gasta o limite do seu plano. Um enxame gasta bem mais que um agente só, porque cada um relê o contexto a cada rodada.
+- **⚙️ Programa, sem IA:** `conta.py` estima e compara custos. `trava.py` conta as chamadas e freia no limite. Os dois rodam em Python no seu computador, sem gastar IA.
+- **🔌 Serviço externo:** O kit não chama nenhuma API. Se o seu agente usar chave de API em vez de assinatura, o serviço cobra por uso.
+
+## O que vem no kit
+
+Este kit serve para você saber quanto um enxame de IAs deve custar antes de rodar, comparar com um agente só e pôr um freio no gasto. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Ficha da Conta](FICHA-CONTA.md)**: pergunta se a tarefa pede várias IAs e reserva espaço para anotar custo, teto de gasto e quem confere.
+- **[Estimativa antes de rodar](conta.py)**: calcula o custo aproximado do enxame e de um agente só, e mostra em que parte do trabalho o gasto se concentra.
+- **[Comparação depois de rodar](conta.py)**: lê os resultados que você anotou, calcula o custo por entrega aprovada e diz em que condição o enxame vale.
+- **[Freio de gasto](trava.py)**: barra novas chamadas à IA que passam por ele após aviso de limite, teto de chamadas ou falhas seguidas.
+
+**O que vem junto**
+
+- **[Plano de exemplo](exemplos/plano-enxame.json)**: traz um enxame fictício de 6 agentes já preenchido, para você trocar pelos números e preços da sua tarefa.
+- **[Resultados de exemplo](exemplos/execucoes.json)**: mostra como anotar custo, aprovação, retrabalho e tempo de cada rodada, com seis casos ilustrativos.
+- **[Caso real](casos/lote-135.md)**: conta como um processo sem freio recebeu 12.619 recusas por limite em cerca de 34 horas, e o que faltava nele.
+- **[Testes automáticos](tests/test_kit.py)**: confere no seu computador se as contas e o freio funcionam como esperado, sem chamar nenhuma IA.
+
 ## O processo, do início ao fim
 
 Quem faz: 🧠 você (decisão) · ⚙️ script deste kit · 🤖 seu agente (`claude -p`, `codex exec` ou outro)

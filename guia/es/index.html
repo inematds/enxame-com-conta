@@ -149,7 +149,7 @@
   .fecho p{color:var(--mut);max-width:60ch;margin:1em auto 1.4em}
   footer{padding:46px 0;text-align:center;color:var(--mut);font-size:.9rem}
   .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.3em .8em;font-size:.78rem;color:var(--mut);margin:0 4px 6px}
-</style>
+/* lista do kit (D41) */.duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}@media(max-width:820px){.duas{grid-template-columns:1fr}}.bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}.lista{list-style:none;margin:0;padding:0}.lista li{padding:12px 0;border-top:1px solid var(--line)}.lista li:first-child{border-top:none}.lista strong{font-weight:600;display:block}.lista span{color:var(--mut);font-size:.97rem}</style>
 </head>
 <body>
 
@@ -191,7 +191,7 @@
 </header>
 
 <section id="resumo" class="resumo"><div class="wrap">
-  <span class="chip">En resumen</span>
+  <span class="kicker chip">Para qué sirve este kit</span>
   <p>Un <strong>enjambre de agentes</strong> es cuando varias IA trabajan juntas en la misma tarea, cada una en una parte. Funciona, pero cuesta mucho más: la propia Anthropic midió unas <strong>15 veces</strong> más texto procesado que en un chat normal. La <strong>Ficha de la Cuenta</strong> es una hoja breve para quienes piensan usar enjambres en el trabajo: pregunta si la tarea lo requiere, compara el costo con un solo agente y fija un límite y un freno antes de ejecutar. El kit gratis incluye la ficha y dos scripts en Python que hacen los cálculos y controlan el gasto. Para entenderlo, solo tienes que leer; para usar el kit, necesitas Python 3.</p>
   <figure class="bigfig"><img src="../assets/banner-grade-es.jpg" alt="Los 6 puntos de la ficha: si vale la pena, cálculo previo, un agente frente a un enjambre, presupuesto y freno, costo por resultado y el caso real de los 12.619 rechazos" loading="lazy"></figure>
 </div></section>
@@ -288,6 +288,54 @@
     <span>⚙️ conta.py comparar</span><span class="arr">→</span>
     <span>🧠 Decidir</span>
   </div>
+</div></section>
+
+<section id="custos"><style>#custos .cu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}#custos .cu-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}#custos .cu-c h3{margin:0 0 8px;font-size:1.05rem}#custos .cu-c p{margin:0;color:var(--mut)}#custos .cu-t{margin-top:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}#custos table{width:100%;min-width:0;border-collapse:collapse;margin:0}#custos th,#custos td{text-align:left;vertical-align:top;padding:12px 14px;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#custos tr:last-child td{border-bottom:0}#custos td:nth-child(n+3){color:var(--mut)}#custos .cu-n{margin-top:16px;color:var(--mut)}@media(max-width:640px){#custos tr:first-child{display:none}#custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos tr:last-child{border-bottom:0}#custos td{display:block;padding:2px 0;border:0}#custos td:first-child{font-weight:700}#custos td:nth-child(n+3)::before{content:attr(data-l) ': ';font-weight:600}}#custos code{display:inline-block;max-width:100%;overflow-wrap:anywhere}</style><div class="wrap">
+<span class="kicker chip">Cuánto cuesta</span>
+<h2>Qué es gratis y qué gasta IA</h2>
+<p class="sub">La guía y el kit son gratuitos, y los scripts de cálculo y de freno no gastan IA. Solo pagas la IA que se ejecute en tu agente: consume el límite de tu suscripción o, si usas una clave de API, se cobra por uso. Consulta el precio en el sitio oficial.</p>
+<div class="cu-g">
+<div class="cu-c"><h3>🧠 IA</h3><p>Tu agente hace la tarea y consume el límite de tu plan. Un enjambre gasta mucho más que un solo agente, porque cada uno vuelve a leer el contexto en cada ronda.</p></div>
+<div class="cu-c"><h3>⚙️ Programa, sin IA</h3><p><code>conta.py</code> estima y compara costos. <code>trava.py</code> cuenta las llamadas y frena al llegar al límite. Los dos se ejecutan en Python en tu computadora, sin gastar IA.</p></div>
+<div class="cu-c"><h3>🔌 Servicio externo</h3><p>El kit no llama a ninguna API. Si tu agente usa una clave de API en lugar de una suscripción, el servicio cobra por uso.</p></div>
+</div>
+<div class="cu-t"><table>
+<tr><th>Etapa</th><th>Quién lo hace</th><th>Qué gasta</th><th>Dónde se cambia el modelo</th></tr>
+<tr><td data-l="Etapa">Responder en la ficha si la tarea requiere un enjambre</td><td data-l="Quién lo hace">🙋 tú</td><td data-l="Qué gasta">nada</td><td data-l="Dónde se cambia el modelo">no usa modelo</td></tr>
+<tr><td data-l="Etapa">Describir el enjambre y anotar el precio de tu modelo</td><td data-l="Quién lo hace">🙋 tú</td><td data-l="Qué gasta">nada</td><td data-l="Dónde se cambia el modelo">no usa modelo</td></tr>
+<tr><td data-l="Etapa">Estimar el costo del enjambre y el de un solo agente</td><td data-l="Quién lo hace">⚙️ conta.py</td><td data-l="Qué gasta">nada</td><td data-l="Dónde se cambia el modelo">no usa modelo</td></tr>
+<tr><td data-l="Etapa">Ejecutar cada llamada de tu agente a través del freno</td><td data-l="Quién lo hace">🧠 tu agente</td><td data-l="Qué gasta">límite de tu plan o cobro por uso</td><td data-l="Dónde se cambia el modelo">en el comando de tu agente, escrito después de <code>--</code></td></tr>
+<tr><td data-l="Etapa">Ver el estado del freno y liberarlo cuando tú decidas</td><td data-l="Quién lo hace">⚙️ trava.py</td><td data-l="Qué gasta">nada</td><td data-l="Dónde se cambia el modelo">no usa modelo</td></tr>
+<tr><td data-l="Etapa">Anotar el costo y el resultado de las ejecuciones reales</td><td data-l="Quién lo hace">🙋 tú</td><td data-l="Qué gasta">nada</td><td data-l="Dónde se cambia el modelo">no usa modelo</td></tr>
+<tr><td data-l="Etapa">Comparar el costo por entrega aprobada</td><td data-l="Quién lo hace">⚙️ conta.py</td><td data-l="Qué gasta">nada</td><td data-l="Dónde se cambia el modelo">no usa modelo</td></tr>
+</table></div>
+<p class="cu-n">Define <code>--max-chamadas</code> al usar el freno: sin esa opción, no hay tope de llamadas. El precio usado en la estimación está en la clave <code>preco</code> de tu plan, y los números del ejemplo son solo ilustrativos.</p>
+</div></section>
+
+<section id="kit"><div class="wrap">
+<span class="kicker chip">Qué incluye el kit</span>
+<h2>Todo lo que recibes, en una lista</h2>
+<p class="sub">Este kit te ayuda a saber cuánto debería costar un enjambre de IA antes de ejecutarlo, compararlo con un solo agente y ponerle un freno al gasto. Para eso, recibes todo lo que está en la lista de abajo. Es gratis y viene en una sola carpeta; los programas requieren Python 3, y el freno funciona en Linux o Mac (en Windows, solo mediante WSL, el Linux que trae dentro).</p>
+<div class="duas">
+<div class="bloco">
+<h3>Las piezas principales</h3>
+<ul class="lista sim">
+<li><div><strong>Ficha de la Cuenta (en portugués)</strong><span>pregunta si la tarea requiere varias IA y reserva espacio para anotar el costo, el límite de gasto y quién revisa.</span></div></li>
+<li><div><strong>Estimación antes de ejecutar</strong><span>calcula el costo aproximado del enjambre y de un solo agente, y muestra en qué parte del trabajo se concentra el gasto.</span></div></li>
+<li><div><strong>Comparación después de ejecutar</strong><span>lee los resultados que anotaste, calcula el costo por entrega aprobada y dice en qué condición conviene el enjambre.</span></div></li>
+<li><div><strong>Freno de gasto</strong><span>bloquea las nuevas llamadas a la IA que pasan por él tras un aviso de límite, un tope de llamadas o fallas seguidas.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Qué más incluye</h3>
+<ul class="lista sim">
+<li><div><strong>Plan de ejemplo</strong><span>trae un enjambre ficticio de 6 agentes ya completado, para que lo cambies por los números y precios de tu tarea.</span></div></li>
+<li><div><strong>Resultados de ejemplo</strong><span>muestra cómo anotar el costo, la aprobación, el retrabajo y el tiempo de cada ronda, con seis casos ilustrativos.</span></div></li>
+<li><div><strong>Caso real</strong><span>cuenta cómo un proceso sin freno recibió 12.619 rechazos por límite en unas 34 horas, y qué le faltaba.</span></div></li>
+<li><div><strong>Pruebas automáticas</strong><span>verifica en tu computadora si los cálculos y el freno funcionan como se espera, sin llamar a ninguna IA.</span></div></li>
+</ul>
+</div>
+</div>
 </div></section>
 
 <section id="pre"><div class="wrap">

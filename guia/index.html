@@ -149,7 +149,7 @@
   .fecho p{color:var(--mut);max-width:60ch;margin:1em auto 1.4em}
   footer{padding:46px 0;text-align:center;color:var(--mut);font-size:.9rem}
   .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.3em .8em;font-size:.78rem;color:var(--mut);margin:0 4px 6px}
-</style>
+/* lista do kit (D41) */.duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}@media(max-width:820px){.duas{grid-template-columns:1fr}}.bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}.lista{list-style:none;margin:0;padding:0}.lista li{padding:12px 0;border-top:1px solid var(--line)}.lista li:first-child{border-top:none}.lista strong{font-weight:600;display:block}.lista span{color:var(--mut);font-size:.97rem}</style>
 </head>
 <body>
 
@@ -191,7 +191,7 @@
 </header>
 
 <section id="resumo" class="resumo"><div class="wrap">
-  <span class="chip">Em resumo</span>
+  <span class="kicker chip">Para que serve este kit</span>
   <p>Um <strong>enxame de agentes</strong> é quando várias IAs trabalham juntas na mesma tarefa, cada uma num pedaço. Funciona, mas gasta muito mais: a própria Anthropic mediu cerca de <strong>15 vezes</strong> mais texto processado que um chat comum. A <strong>Ficha da Conta</strong> é uma folha curta para quem pensa em usar enxames no trabalho: ela pergunta se a tarefa pede isso, compara o custo com um agente só e põe um teto e um freio antes de rodar. O kit grátis traz a ficha e dois scripts em Python que fazem a conta e seguram o gasto. Para entender, é só ler; para usar o kit, precisa de Python 3.</p>
   <figure class="bigfig"><img src="assets/banner-grade.jpg" alt="Os 6 pontos da ficha: vale a pena, conta antes, um agente contra enxame, orçamento e freio, custo por resultado e o caso real das 12.619 recusas" loading="lazy"></figure>
 </div></section>
@@ -288,6 +288,54 @@
     <span>⚙️ conta.py comparar</span><span class="arr">→</span>
     <span>🧠 Decidir</span>
   </div>
+</div></section>
+
+<section id="custos"><style>#custos .cu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}#custos .cu-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}#custos .cu-c h3{margin:0 0 8px;font-size:1.05rem}#custos .cu-c p{margin:0;color:var(--mut)}#custos .cu-t{margin-top:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}#custos table{width:100%;min-width:0;border-collapse:collapse;margin:0}#custos th,#custos td{text-align:left;vertical-align:top;padding:12px 14px;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#custos tr:last-child td{border-bottom:0}#custos td:nth-child(n+3){color:var(--mut)}#custos .cu-n{margin-top:16px;color:var(--mut)}@media(max-width:640px){#custos tr:first-child{display:none}#custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos tr:last-child{border-bottom:0}#custos td{display:block;padding:2px 0;border:0}#custos td:first-child{font-weight:700}#custos td:nth-child(n+3)::before{content:attr(data-l) ': ';font-weight:600}}#custos code{display:inline-block;max-width:100%;overflow-wrap:anywhere}</style><div class="wrap">
+<span class="kicker chip">Quanto custa</span>
+<h2>O que é grátis e o que gasta IA</h2>
+<p class="sub">O guia e o kit são gratuitos, e os scripts de conta e de freio não gastam IA. Você só paga a IA que rodar no seu agente: ela gasta o limite da sua assinatura ou, se usar chave de API, é cobrada por uso. Confira o preço no site oficial.</p>
+<div class="cu-g">
+<div class="cu-c"><h3>🧠 IA</h3><p>Seu agente faz a tarefa e gasta o limite do seu plano. Um enxame gasta bem mais que um agente só, porque cada um relê o contexto a cada rodada.</p></div>
+<div class="cu-c"><h3>⚙️ Programa, sem IA</h3><p><code>conta.py</code> estima e compara custos. <code>trava.py</code> conta as chamadas e freia no limite. Os dois rodam em Python no seu computador, sem gastar IA.</p></div>
+<div class="cu-c"><h3>🔌 Serviço externo</h3><p>O kit não chama nenhuma API. Se o seu agente usar chave de API em vez de assinatura, o serviço cobra por uso.</p></div>
+</div>
+<div class="cu-t"><table>
+<tr><th>Etapa</th><th>Quem faz</th><th>O que gasta</th><th>Onde se troca o modelo</th></tr>
+<tr><td data-l="Etapa">Responder na ficha se a tarefa pede um enxame</td><td data-l="Quem faz">🙋 você</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+<tr><td data-l="Etapa">Descrever o enxame e anotar o preço do seu modelo</td><td data-l="Quem faz">🙋 você</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+<tr><td data-l="Etapa">Estimar o custo do enxame e o de um agente só</td><td data-l="Quem faz">⚙️ conta.py</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+<tr><td data-l="Etapa">Rodar cada chamada do seu agente pela trava</td><td data-l="Quem faz">🧠 seu agente</td><td data-l="O que gasta">limite do seu plano ou cobrança por uso</td><td data-l="Onde se troca o modelo">no comando do seu agente, escrito depois de <code>--</code></td></tr>
+<tr><td data-l="Etapa">Ver o estado da trava e liberar quando você decidir</td><td data-l="Quem faz">⚙️ trava.py</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+<tr><td data-l="Etapa">Anotar o custo e o resultado das execuções reais</td><td data-l="Quem faz">🙋 você</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+<tr><td data-l="Etapa">Comparar o custo por entrega aprovada</td><td data-l="Quem faz">⚙️ conta.py</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+</table></div>
+<p class="cu-n">Defina <code>--max-chamadas</code> ao usar a trava: sem essa opção, não há teto de chamadas. O preço usado na estimativa fica na chave <code>preco</code> do seu plano, e os números do exemplo são só ilustrativos.</p>
+</div></section>
+
+<section id="kit"><div class="wrap">
+<span class="kicker chip">O que vem no kit</span>
+<h2>Tudo o que você recebe, em uma lista</h2>
+<p class="sub">Este kit serve para você saber quanto um enxame de IAs deve custar antes de rodar, comparar com um agente só e pôr um freio no gasto. Para isso, você recebe tudo o que está na lista abaixo. É grátis e fica numa pasta só; os programas pedem Python 3, e o freio roda em Linux ou Mac (no Windows, só pelo WSL, o Linux dentro dele).</p>
+<div class="duas">
+<div class="bloco">
+<h3>As peças principais</h3>
+<ul class="lista sim">
+<li><div><strong>Ficha da Conta</strong><span>pergunta se a tarefa pede várias IAs e reserva espaço para anotar custo, teto de gasto e quem confere.</span></div></li>
+<li><div><strong>Estimativa antes de rodar</strong><span>calcula o custo aproximado do enxame e de um agente só, e mostra em que parte do trabalho o gasto se concentra.</span></div></li>
+<li><div><strong>Comparação depois de rodar</strong><span>lê os resultados que você anotou, calcula o custo por entrega aprovada e diz em que condição o enxame vale.</span></div></li>
+<li><div><strong>Freio de gasto</strong><span>barra novas chamadas à IA que passam por ele após aviso de limite, teto de chamadas ou falhas seguidas.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>O que vem junto</h3>
+<ul class="lista sim">
+<li><div><strong>Plano de exemplo</strong><span>traz um enxame fictício de 6 agentes já preenchido, para você trocar pelos números e preços da sua tarefa.</span></div></li>
+<li><div><strong>Resultados de exemplo</strong><span>mostra como anotar custo, aprovação, retrabalho e tempo de cada rodada, com seis casos ilustrativos.</span></div></li>
+<li><div><strong>Caso real</strong><span>conta como um processo sem freio recebeu 12.619 recusas por limite em cerca de 34 horas, e o que faltava nele.</span></div></li>
+<li><div><strong>Testes automáticos</strong><span>confere no seu computador se as contas e o freio funcionam como esperado, sem chamar nenhuma IA.</span></div></li>
+</ul>
+</div>
+</div>
 </div></section>
 
 <section id="pre"><div class="wrap">
